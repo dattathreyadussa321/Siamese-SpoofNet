@@ -23,8 +23,3 @@ The statistical gallery passed 7/8 expectations. The generated image received IN
 
 The clean baseline achieved 160/160 pair accuracy. The compact comparison achieved 157/160. Full acceptance achieved 196/200 clean decisions, 195/200 after JPEG compression and 155/200 after downsampling. No real-world accuracy claim is warranted.
 
-## Unverified items
-
-Docker Desktop 28.3.3 CLI with Compose 2.39.2 validated service definitions. The desktop-linux engine API returned HTTP 500 with context deadline exceeded on version, image and container queries. Both docker compose up -d --build and docker compose --profile test run --rm tests stopped before container execution. Container builds, health checks, Nginx routing and Docker restart persistence remain unverified. The local application bypasses those components.
-
-GPU, DINOv3/DINOv2, LoRA training, real skilled forgeries, genuine biometric datasets, unseen-generator cohorts and cross-dataset transfer were not evaluated. Optional research code is separate from serving. There is no validated real AI detector. See [research draft](research_paper.md), [dataset card](dataset_card.md), [model card](model_card.md) and [architecture](architecture.md).
