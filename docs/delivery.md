@@ -2,9 +2,7 @@
 
 Project folder on this computer
 
-```text
-E:\TFI\Projects\Signature forgery detection  compare two signatures with a Siamese CNN
-```
+
 
 ## Running system
 
