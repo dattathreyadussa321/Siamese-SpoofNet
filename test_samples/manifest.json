@@ -1,0 +1,101 @@
+[
+  {
+    "id": "reference",
+    "filename": "reference_original.png",
+    "ground_truth": "REFERENCE",
+    "purpose": "trusted fictional writer 901",
+    "synthetic": true,
+    "excluded_from_training": true,
+    "source": "training.data",
+    "provenance": "deterministic procedural rendering v1",
+    "sha256": "ed29a1dcd8becf29693b0e15069c1b1434df374192aeb275a45b95516f00e477"
+  },
+  {
+    "id": "original",
+    "filename": "test_original.png",
+    "ground_truth": "ORIGINAL",
+    "purpose": "second rendering of writer 901",
+    "synthetic": true,
+    "excluded_from_training": true,
+    "source": "training.data",
+    "provenance": "deterministic procedural rendering v1",
+    "sha256": "a38bd3d86a0ecfe581af717c04038882fec0b02eadf0e3491afd82b5025f339d"
+  },
+  {
+    "id": "ai_generated",
+    "filename": "test_ai_generated.png",
+    "ground_truth": "AI-GENERATED",
+    "purpose": "unseen generative source",
+    "synthetic": true,
+    "excluded_from_training": true,
+    "source": "OpenAI imagegen",
+    "provenance": "exec-a30059b7-03e8-4945-9bff-742ec0428b47, original fictional abstract mark",
+    "sha256": "8a029ecb862e358a2be17a5f6cb7f28f11062781ab318f9adf34690b93267d2f"
+  },
+  {
+    "id": "fraud",
+    "filename": "test_fraud.png",
+    "ground_truth": "FRAUD",
+    "purpose": "different fictional writer 902",
+    "synthetic": true,
+    "excluded_from_training": true,
+    "source": "training.data",
+    "provenance": "deterministic procedural rendering v1",
+    "sha256": "b5250e5ac038df319958cf5434372821978ad790916cd2089a114b08cd505071"
+  },
+  {
+    "id": "replay",
+    "filename": "test_replay.png",
+    "ground_truth": "REPLAY",
+    "purpose": "byte reuse",
+    "synthetic": true,
+    "excluded_from_training": true,
+    "source": "training.data",
+    "provenance": "deterministic procedural rendering v1",
+    "sha256": "ed29a1dcd8becf29693b0e15069c1b1434df374192aeb275a45b95516f00e477"
+  },
+  {
+    "id": "unknown",
+    "filename": "test_unknown.png",
+    "ground_truth": "INCONCLUSIVE",
+    "purpose": "held-out lattice",
+    "synthetic": true,
+    "excluded_from_training": true,
+    "source": "training.data",
+    "provenance": "deterministic procedural rendering v1",
+    "sha256": "72a8d45e5e1e5953650fd2bbad6a74ef39e46eb4798cf7a5c4e547a173142727"
+  },
+  {
+    "id": "low_quality",
+    "filename": "test_low_quality.png",
+    "ground_truth": "INCONCLUSIVE",
+    "purpose": "undersampling",
+    "synthetic": true,
+    "excluded_from_training": true,
+    "source": "training.data",
+    "provenance": "deterministic procedural rendering v1",
+    "sha256": "e9d52582772fec4db06444e20681cf582e5789032ba09753fdb2cc045268821d"
+  },
+  {
+    "id": "blank",
+    "filename": "test_blank.png",
+    "ground_truth": "INCONCLUSIVE",
+    "purpose": "no ink",
+    "synthetic": true,
+    "excluded_from_training": true,
+    "source": "training.data",
+    "provenance": "deterministic procedural rendering v1",
+    "sha256": "3416fdb81e3b376f0af42589d8a2587bc69b8523765f94e7631b42bc6414ea99"
+  },
+  {
+    "id": "simulation",
+    "filename": "test_simulation.png",
+    "ground_truth": "AI-GENERATED",
+    "purpose": "simulated periodic manipulation",
+    "synthetic": true,
+    "excluded_from_training": true,
+    "source": "training.data",
+    "provenance": "deterministic procedural rendering v1",
+    "sha256": "df3e548b554a57c7edffaa40bd8c092882c1d09a6ade54acc4bdab5bd46fc992"
+  }
+]

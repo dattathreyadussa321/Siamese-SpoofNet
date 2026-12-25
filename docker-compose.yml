@@ -1,0 +1,57 @@
+x-core: &core
+  build:
+    context: .
+    target: server
+    args:
+      TORCH_INDEX: ${TORCH_INDEX:-cpu}
+  user: "${APP_UID:-0}:${APP_GID:-0}"
+  volumes:
+    - ./storage:/app/storage
+    - ./test_samples:/app/test_samples:ro
+services:
+  init:
+    <<: *core
+    command: python -m training.initialize
+    volumes:
+      - ./storage:/app/storage
+      - ./test_samples:/app/test_samples
+  backend:
+    <<: *core
+    restart: unless-stopped
+    depends_on:
+      init:
+        condition: service_completed_successfully
+    environment:
+      REPLAY: ${REPLAY:-warn}
+      HISTORY_LIMIT: ${HISTORY_LIMIT:-250}
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request as u;u.urlopen('http://127.0.0.1:8000/api/ready')"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports: ["127.0.0.1:8080:8080"]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD","wget","-qO-","http://127.0.0.1:8080/api/ready"]
+      interval: 10s
+  tests:
+    profiles: [test]
+    build:
+      context: .
+      target: tests
+    depends_on:
+      frontend:
+        condition: service_healthy
+    environment:
+      BASE_URL: http://frontend:8080
+    volumes:
+      - ./storage:/app/storage
+      - ./test_samples:/app/test_samples:ro
+      - ./docs:/app/docs

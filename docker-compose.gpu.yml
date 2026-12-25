@@ -1,0 +1,11 @@
+services:
+  backend:
+    gpus: all
+    build:
+      args:
+        TORCH_INDEX: cu128
+  init:
+    gpus: all
+    build:
+      args:
+        TORCH_INDEX: cu128

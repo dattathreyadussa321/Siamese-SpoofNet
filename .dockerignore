@@ -1,0 +1,15 @@
+*
+!requirements.txt
+!models/**
+!evaluation/**
+!backend/**
+!training/**
+!tests/**
+!frontend/package*.json
+!frontend/*.ts
+!frontend/tsconfig.json
+!frontend/index.html
+!frontend/src/**
+!nginx/**
+**/__pycache__
+**/*.pyc
